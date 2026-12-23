@@ -72,7 +72,7 @@ interface Props {
 
 export default function UeberUnsMegaMenu({ onClose }: Props) {
   return (
-    <div className="absolute top-full left-0 right-0 overflow-hidden rounded-b-[22px] bg-white shadow-[0_16px_48px_rgba(15,17,23,0.12)] z-40">
+    <div className="absolute top-[calc(100%-1px)] left-0 right-0 overflow-hidden rounded-b-[26px] bg-white shadow-[0_16px_48px_rgba(15,17,23,0.12)] z-40">
       <div className="max-w-[1280px] mx-auto px-6 md:px-10 lg:px-16 py-6">
         <div className="grid gap-7 lg:grid-cols-[minmax(0,560px)_minmax(420px,560px)] items-start">
           <div className="flex flex-col gap-2 pt-1">

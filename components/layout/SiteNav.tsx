@@ -47,27 +47,35 @@ export default function SiteNav() {
 
   const openMega = (key: 'verfahren' | 'ueber-uns') => {
     if (closeTimer.current) clearTimeout(closeTimer.current)
-    setActiveMegaKey(key)
-    setMegaOpen(true)
+    // Small hover-intent delay when opening from closed, so a mouse passing
+    // over the nav doesn't flash the header white.
+    if (megaOpen) {
+      setActiveMegaKey(key)
+      return
+    }
+    closeTimer.current = setTimeout(() => {
+      setActiveMegaKey(key)
+      setMegaOpen(true)
+    }, 90)
   }
 
   const scheduleMegaClose = () => {
     closeTimer.current = setTimeout(() => {
       setMegaOpen(false)
       setActiveMegaKey(null)
-    }, 120)
+    }, 220)
   }
 
   return (
     <>
       <header
-        className={`fixed left-0 right-0 z-50 transition-all duration-300 mx-2 md:mx-4 lg:mx-5
-          ${geometryOverlay ? 'top-7 md:top-8 lg:top-10' : 'top-2 md:top-3 lg:top-4'}
+        className={`fixed left-0 right-0 z-50 transition-[background-color,box-shadow,top] duration-200 ease-out mx-2 md:mx-4 lg:mx-5
+          top-2 md:top-4 lg:top-5
           ${homeOverlayMode ? 'bg-transparent' : 'bg-white'}
-          ${megaOpen ? 'rounded-t-[22px]' : 'rounded-[22px]'}
-          ${scrolled || megaOpen ? 'shadow-[0_2px_16px_rgba(15,17,23,0.08)]' : ''}`}
+          rounded-t-[26px] ${megaOpen ? 'rounded-b-none' : 'rounded-b-[26px]'}
+          ${megaOpen ? '' : scrolled ? 'shadow-[0_2px_16px_rgba(15,17,23,0.08)]' : ''}`}
       >
-        <div className="w-full px-6 sm:px-8 lg:px-14">
+        <div className={`w-full px-6 sm:px-8 lg:px-14 transition-[padding] duration-500 ease-out ${geometryOverlay ? 'pt-3 md:pt-4 lg:pt-5' : ''}`}>
           <div className="flex h-16 items-center justify-between gap-8">
 
             <Logo
@@ -90,7 +98,7 @@ export default function SiteNav() {
                         setActiveMegaKey(megaKey as 'verfahren' | 'ueber-uns')
                         setMegaOpen(false)
                       }}
-                      className={`relative px-3 py-1.5 text-sm font-medium transition-colors duration-150 rounded-full flex items-center gap-1
+                      className={`relative px-3 py-1.5 text-sm font-medium transition-colors duration-200 ease-out rounded-full flex items-center gap-1
                         ${homeOverlayMode
                           ? 'text-white/90 hover:text-white hover:bg-white/10'
                           : isActive(href) || (megaOpen && activeMegaKey === megaKey)
@@ -117,7 +125,7 @@ export default function SiteNav() {
                   <Link
                     key={href}
                     href={href}
-                    className={`relative px-3 py-1.5 text-sm font-medium transition-colors duration-150 rounded-full
+                    className={`relative px-3 py-1.5 text-sm font-medium transition-colors duration-200 ease-out rounded-full
                       ${homeOverlayMode
                         ? 'text-white/90 hover:text-white hover:bg-white/10'
                         : isActive(href)
@@ -164,7 +172,7 @@ export default function SiteNav() {
 
         {/* Mega menu — rendered inside header to inherit fixed positioning */}
         {megaOpen && activeMegaKey === 'verfahren' && (
-          <div onMouseEnter={() => openMega('verfahren')} onMouseLeave={scheduleMegaClose}>
+          <div className="mega-fade-in" onMouseEnter={() => openMega('verfahren')} onMouseLeave={scheduleMegaClose}>
             <VerfahrenMegaMenu onClose={() => {
               setMegaOpen(false)
               setActiveMegaKey(null)
@@ -173,7 +181,7 @@ export default function SiteNav() {
         )}
 
         {megaOpen && activeMegaKey === 'ueber-uns' && (
-          <div onMouseEnter={() => openMega('ueber-uns')} onMouseLeave={scheduleMegaClose}>
+          <div className="mega-fade-in" onMouseEnter={() => openMega('ueber-uns')} onMouseLeave={scheduleMegaClose}>
             <UeberUnsMegaMenu onClose={() => {
               setMegaOpen(false)
               setActiveMegaKey(null)

@@ -97,7 +97,7 @@ export default function VerfahrenMegaMenu({ onClose }: Props) {
   const groups = fallbackGroups
 
   return (
-    <div className="absolute top-full left-0 right-0 overflow-hidden rounded-b-[22px] bg-white shadow-[0_16px_48px_rgba(15,17,23,0.12)] z-40">
+    <div className="absolute top-[calc(100%-1px)] left-0 right-0 overflow-hidden rounded-b-[26px] bg-white shadow-[0_16px_48px_rgba(15,17,23,0.12)] z-40">
       <div className="max-w-[1280px] mx-auto px-6 md:px-10 lg:px-16 pt-8 pb-6">
         <div className="flex flex-wrap gap-x-12 gap-y-8">
           {groups.map(group => (
